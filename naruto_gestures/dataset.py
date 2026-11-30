@@ -1,3 +1,4 @@
+import csv
 import random
 
 from .labels import LABELS
@@ -29,6 +30,53 @@ def split_dataset(root, seed):
             output.extend((image, index) for session in subset for image in session)
     if missing:
         raise ValueError("Need at least two nonempty sessions for: " + ", ".join(missing))
+    return train, validation
+
+
+def _manifest_rows(folder):
+    with (folder / "manifest.csv").open(encoding="utf-8", newline="") as stream:
+        yield from csv.DictReader(stream)
+
+
+def load_public_split(root, *, include_augmented=True, include_front_grid=False):
+    """Keep the original Kaggle holdout fixed while expanding the training set."""
+    kaggle = root / "kaggle-pure"
+    lucas = root / "lucas-webcam"
+    train, validation = [], []
+    kaggle_splits = {"train": train, "test": validation}
+    for row in _manifest_rows(kaggle):
+        label = "none" if row["label"] == "zero" else row["label"]
+        kaggle_splits[row["upstream_split"]].append(
+            (kaggle / row["relative_path"], LABELS.index(label))
+        )
+    for row in _manifest_rows(lucas):
+        train.append((lucas / row["relative_path"], LABELS.index(row["label"])))
+
+    if include_augmented:
+        augmented = root / "augmented-v1"
+        original_labels = dict(train)
+        for row in _manifest_rows(augmented):
+            source = root / row["source"] / row["source_image"]
+            if row["usage"] == "train-only" and source in original_labels:
+                label = LABELS.index(row["label"])
+                if label != original_labels[source]:
+                    raise ValueError(f"Augmentation label differs from its original: {source}")
+                train.append((augmented / row["relative_path"], label))
+
+    if include_front_grid:
+        front_grid = root / "synthetic-front-grid-v1"
+        approved = [
+            (front_grid / row["relative_path"], LABELS.index(row["label"]))
+            for row in _manifest_rows(front_grid)
+            if row["status"] == "approved"
+        ]
+        if not approved:
+            raise ValueError(f"No approved training images in {front_grid / 'manifest.csv'}")
+        train.extend(approved)
+
+    for path, _ in (*train, *validation):
+        if not path.is_file():
+            raise FileNotFoundError(f"Image listed in a manifest is missing: {path}")
     return train, validation
 
 

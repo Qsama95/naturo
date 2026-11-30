@@ -1,4 +1,5 @@
 import json
+import math
 from collections import Counter
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -12,8 +13,18 @@ from .labels import CHECKPOINT_VERSION, LABELS
 from .model import GestureModel, image_transform
 
 
-def train(args):
-    train_rows, valid_rows = split_dataset(args.data, args.seed)
+def train(args, *, split=None):
+    if (
+        args.epochs < 1 or args.batch_size < 1
+        or not math.isfinite(args.learning_rate) or args.learning_rate <= 0
+    ):
+        raise ValueError("Epochs, batch size and learning rate must be positive.")
+    train_rows, valid_rows = split_dataset(args.data, args.seed) if split is None else split
+    for name, rows in (("training", train_rows), ("validation", valid_rows)):
+        present = {index for _, index in rows}
+        missing = [label for index, label in enumerate(LABELS) if index not in present]
+        if missing:
+            raise ValueError(f"Missing classes in {name}: {', '.join(missing)}")
     torch.manual_seed(args.seed)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     if device.type == "cpu":

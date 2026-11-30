@@ -1,7 +1,7 @@
 from time import monotonic
 from uuid import uuid4
 
-def run_camera(args):
+def run_camera(args, *, cropper=None):
     import cv2
 
     collecting = args.command == "collect"
@@ -46,7 +46,10 @@ def run_camera(args):
                 caption = f"{args.label}: {recorded}/{args.samples} | {status}"
             else:
                 rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
-                tensor = transform(Image.fromarray(rgb))
+                image = Image.fromarray(rgb)
+                if cropper is not None:
+                    image = cropper(image)
+                tensor = transform(image)
                 label, score, _ = classify(model, tensor, args.threshold)
                 caption = f"{label} ({score:.0%})"
             cv2.putText(frame, caption, (12, 30), cv2.FONT_HERSHEY_SIMPLEX,

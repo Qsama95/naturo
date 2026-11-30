@@ -47,6 +47,76 @@ data/
 - `predict` 默认将低于 0.65 的最高 softmax 分数显示为 `uncertain`。正式使用时，用真实游戏场景验证阈值并检查 `none` 被误判成手印的频率。
 - 模型准确率需要真实数据衡量。合成图像可用于检查命令和导出流程。
 
+### 整体手印检测实验
+
+第一阶段从 Lucas 的检测框学习一个覆盖完整双手的方框，使用 MobileNetV3-Small 的 ImageNet 特征和自建的方框回归层。用 Lucas 的原始 train 划分训练，val 选模，test 检查 IoU。三个划分来自同一拍摄者。独立来源的 12 张真人图例可供额外检查，参考方框取自原图中的标注叠层。
+
+第二阶段沿用上一轮的 4,513 张训练图和 86 张 Kaggle 留出图。每张图先经第一阶段预测方框，增加 25% 边距，再用现有分类器训练。摄像头和保存照片使用同一个裁剪函数。对照实验保存在 `models/whole-seal-v1/`，使用自己的检测和分类训练代码。
+
+检测器输出一个候选框，空画面仍会得到候选。上线前需用真实无手势场景和新拍摄者验证漏检、混淆与误触发。现有整帧 ONNX 的输入约定仍适用于整帧模型。整体手印实验在 Unity 中还需要实现检测器和相同的裁剪步骤。
+
+## YOLOX-Nano 结印检测
+
+YOLOX-Nano 从官方 COCO 预训练权重微调。每张正样本使用一个围住整个双手手印的框和一个生肖类别。Lucas 清单已有框和英文类名，数据准备会把原始框转成 COCO 像素坐标，并根据英文标签重排类别编号。输出同时保留英文标签和「子、丑、寅、卯、辰、巳、午、未、申、酉、戌、亥」的显示字符。
+
+默认生成 `data/yolox-coco-v1/`，沿用 Lucas 的 1,050 张训练图、131 张验证图和 19 张测试图。这批图来自同一拍摄者，全部是正样本。每轮在验证集上算 COCO AP 并按 AP 选模。测试集独立留出，供比较摄像头流程时使用。
+
+### 添加自采标注
+
+在图像目录放置 UTF-8 的清单，图像路径相对于清单。正样本的 `box` 为四个以空格分隔、按图片宽高归一化的数，依次是中心横纵坐标、宽、高。空画面、自然手势和换印过渡使用 `none`，方框留空。每位拍摄者的全部场次放在同一划分中。
+
+```csv
+image,split,participant,label,box
+p01/rat-001.jpg,train,p01,rat,0.50 0.55 0.35 0.42
+p01/transition-001.jpg,train,p01,none,
+p02/ox-001.jpg,val,p02,ox,0.47 0.51 0.37 0.40
+p03/tiger-001.jpg,test,p03,tiger,0.48 0.52 0.32 0.43
+```
+
+准备新版本时指定新目录。只使用自采数据时加 `--no-lucas`。准备脚本会检查自采拍摄者是否跨划分。未标框的分类数据、增强图和合成图可在完成对应的框标注后加入。
+
+```powershell
+.\.venv\Scripts\python.exe train_yolox.py prepare --manifest data/seal-boxes/manifest.csv --dataset data/yolox-coco-v2
+```
+
+### 安装训练环境
+
+下面用独立的 Python 3.12 虚拟环境和 CUDA 12.1 版 PyTorch。YOLOX 源码版本和预训练权重路径与训练脚本的默认值一致。已有环境可直接训练。
+
+```powershell
+$toolchain = 'models/yolox-toolchain'
+$revision = '6ddff4824372906469a7fae2dc3206c7aa4bbaee'
+New-Item -ItemType Directory -Force $toolchain | Out-Null
+Invoke-WebRequest "https://codeload.github.com/Megvii-BaseDetection/YOLOX/zip/$revision" -OutFile "$toolchain/source.zip"
+Expand-Archive "$toolchain/source.zip" -DestinationPath $toolchain
+Invoke-WebRequest 'https://github.com/Megvii-BaseDetection/storage/releases/download/0.0.1/yolox_nano.pth' -OutFile "$toolchain/yolox_nano.pth"
+.\.venv\Scripts\python.exe -m venv "$toolchain/venv"
+$detectorPython = "$toolchain/venv/Scripts/python.exe"
+& $detectorPython -m pip install torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cu121
+& $detectorPython -m pip install 'numpy<2' loguru tqdm thop tabulate psutil tensorboard pycocotools 'onnx>=1.17,<2' opencv-python==4.11.0.86 packaging onnxruntime
+& $detectorPython -u train_yolox.py train --epochs 30 --batch-size 8 --fp16
+```
+
+每次实验可用 `--output` 指定新目录。默认输出到 `models/yolox-seals-v1/`。训练日志和 TensorBoard 记录保存在该目录。脚本用 ONNX Checker 校验导出文件，并比较 PyTorch 与 ONNX Runtime 的输出。
+
+需要从已有权重重新导出时，用 `train_yolox.py export` 加上检查点路径。首轮五轮基线保存在 `models/yolox-seals-baseline/`，131 张 Lucas 验证图上的最佳 COCO mAP（IoU 0.50–0.95）为 86.75%。这批图用于选模型，验证仍限于同一位拍摄者。
+
+检测版 ONNX 输入为 `[1,3,416,416]` 的 float32 BGR 像素，值域为 0 到 255。等比例缩放后在右侧和底部填充 114。输出 `[1,3549,17]` 的每条记录包含解码后的中心坐标、宽高、目标分数和十二类分数。将目标分数与类别分数相乘，做阈值筛选和 NMS，再把坐标映射回原图。Unity 中的类别顺序和显示字符从 `seals.json` 读取。
+
+参考 [YOLOX 自定义数据训练](https://yolox.readthedocs.io/en/latest/train_custom_data.html) 和 [Kazuhito00 的训练笔记本](https://github.com/Kazuhito00/YOLOX-Colaboratory-Training-Sample/blob/main/YOLOX_Colaboratory_Training_Sample.ipynb)。
+
+### 用参考权重微调十二类检测模型
+
+本地迭代模型从 Kazuhito00 的参考 ONNX 恢复权重，先校验原始输出，再按生肖字符选出十二类。微调只更新类别输出层，冻结其余参数和 BatchNorm 统计量。训练集仍来自已筛查公开图片。录像仅用于回归评估。
+
+```powershell
+$detectorPython = '.\models\yolox-toolchain\venv\Scripts\python.exe'
+& $detectorPython restore_yolox_reference.py
+& $detectorPython -u train_yolox.py train --dataset data/yolox-coco-balanced-v2 --weights models/yolox-toolchain/reference-twelve-class.pth --output models/yolox-seals-reference-tuned-v1 --class-head-only --lr-scale 0.02 --epochs 3 --batch-size 16 --fp16
+```
+
+使用重新导出的 ONNX 和同名 JSON，沿用上文的检测版输入和输出约定。左边是微调版，右边是原版，同帧预览使用 `test_yolox_model.py --compare-reference`。
+
 ## 导出到 Unity
 
 执行 `.\.venv\Scripts\python.exe -m naruto_gestures export`，把生成的 `gestures.onnx` 和 `gestures.json` 一起保存。导出会运行 ONNX Checker，并用同一个测试张量比较 PyTorch 与 ONNX Runtime 的输出。将 ONNX 文件导入 Unity 的 Assets 目录，用项目中的 Sentis/Inference Engine 包加载模型。类别索引从 JSON 的 `labels` 读取。

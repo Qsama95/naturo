@@ -48,13 +48,16 @@ def classify(model, image_tensor, threshold):
     return label, confidence, logits.tolist()
 
 
-def predict_image(image_path, checkpoint, threshold):
+def predict_image(image_path, checkpoint, threshold, *, cropper=None):
     import json
     from PIL import Image, ImageOps
 
     torch.set_num_threads(min(torch.get_num_threads(), 4))
     model = load_model(checkpoint)
-    with Image.open(image_path) as image:
-        tensor = image_transform()(ImageOps.exif_transpose(image).convert("RGB"))
+    with Image.open(image_path) as photo:
+        image = ImageOps.exif_transpose(photo).convert("RGB")
+    if cropper is not None:
+        image = cropper(image)
+    tensor = image_transform()(image)
     label, confidence, logits = classify(model, tensor, threshold)
     print(json.dumps({"label": label, "confidence": confidence, "logits": logits}))
