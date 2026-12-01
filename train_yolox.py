@@ -107,13 +107,16 @@ def train(args):
     exp.flip_prob = 0.0  # Some signs depend on which hand is in front.
     exp.save_history_ckpt = False
     exp.basic_lr_per_img *= args.lr_scale
-    if args.class_head_only:
+    if args.class_head_only or args.confidence_heads_only:
         original_get_model = exp.get_model
+        trainable_heads = ("head.cls_preds.", "head.obj_preds.") if args.confidence_heads_only else (
+            "head.cls_preds.",
+        )
 
         def get_model(*args, **kwargs):
             model = original_get_model(*args, **kwargs)
             for name, parameter in model.named_parameters():
-                parameter.requires_grad_(name.startswith("head.cls_preds."))
+                parameter.requires_grad_(name.startswith(trainable_heads))
             # Restored weights already contain the reference BatchNorm statistics.
             for module in model.modules():
                 if isinstance(module, torch.nn.BatchNorm2d):
@@ -149,8 +152,11 @@ def main():
     fit.add_argument("--epochs", type=int, default=30)
     fit.add_argument("--batch-size", type=int, default=8)
     fit.add_argument("--lr-scale", type=float, default=1.0)
-    fit.add_argument("--class-head-only", action="store_true",
-                     help="fine-tune only the classification output layers")
+    head_mode = fit.add_mutually_exclusive_group()
+    head_mode.add_argument("--class-head-only", action="store_true",
+                           help="fine-tune only the classification output layers")
+    head_mode.add_argument("--confidence-heads-only", action="store_true",
+                           help="fine-tune class and objectness outputs while freezing box regression")
     fit.add_argument("--fp16", action="store_true")
 
     export = commands.add_parser("export", help="export a saved YOLOX checkpoint without retraining")

@@ -2,6 +2,18 @@
 
 用带框和生肖标签的双手图像微调 YOLOX-Nano，导出检测 ONNX 供 Unity Sentis 接入。项目也提供 MobileNetV3-Small 分类基线，输出十二生肖和 `none`，用于对照。
 
+## 在 Windows 上试玩
+
+下载或克隆本仓库的试玩分支，在项目目录打开 PowerShell。使用 Python 3.12 和摄像头即可运行。
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-preview.txt
+.\.venv\Scripts\python.exe test_yolox_model.py
+```
+
+预览默认使用 `webcam-v2` 权重。镜头前摆出手印，会显示对应的透明法阵和置信度。开场曲固定为《Raising Fighting Spirit》，其余三首每轮随机播放。按 **Q** 或 **Esc** 退出，加 `--mute` 可静音启动。查看 [webcam-v2 测试报告](models/yolox-seals-webcam-v2/README.md)。
+
 ## 项目方向
 
 以十二生肖的标准双手结印为采集基准，建立适合游戏摄像头场景的真人图像集。用十二类结印和 `none` 微调 MobileNetV3-Small，按独立采集场次验证，再导出 ONNX 给 Unity。十二张对照图、公开数据来源、标签别名和入库规则见[十二生肖结印图鉴与数据来源](docs/hand-seals.md)。
@@ -18,6 +30,29 @@
 
 ## 快速开始
 
+### 按识别表现采集十二种手印
+
+在 PyCharm 中运行 [collect_yolox_samples.py](collect_yolox_samples.py)，或在 PowerShell 中执行：
+
+```powershell
+.\.venv\Scripts\python.exe collect_yolox_samples.py
+```
+
+默认用试玩版的 `yolox-seals-webcam-v2`，按子到亥的顺序采集。每种先试拍 12 张，再按均分决定总张数。
+
+| 试拍均分 | 总张数（含试拍） |
+| --- | ---: |
+| 至少 85% | 16 |
+| 75% 到低于 85% | 30 |
+| 65% 到低于 75% | 55 |
+| 低于 65% | 90 |
+
+子印优先补样，至少拍 75 张，低于 65% 则拍 90 张。漏检、串类和低于识别阈值的画面按 0 分计入试拍均分。
+
+每次保存后按提示稍微换角度，再保持手印。模型漏检或串类时，确认自己做的是目标手印，再按**空格**保存稳定画面。按 **Q** 或 **Esc** 随时结束，已拍照片立即保存。
+
+照片和逐帧记录写入 `data/sources/webcam-low-score/<场次>/`。原图没有预览框和文字。清单记录目标类别、模型预测、分数和候选框，样本先留在待审核状态。`summary.json` 记录每种印的试拍均分和实际张数。可用 `--labels 子 巳 亥` 只拍指定手印，或用 `--camera 1` 切换摄像头。
+
 ### 用摄像头测试最新版 YOLOX
 
 在 PyCharm 中右键运行 [test_yolox_model.py](test_yolox_model.py)，或在 PowerShell 中执行：
@@ -26,7 +61,9 @@
 .\.venv\Scripts\python.exe test_yolox_model.py
 ```
 
-预览会在识别到手印时显示检测框、生肖汉字和置信度，默认阈值为 0.70。按 **Q** 或 **Esc** 关闭。可以用 `--camera 1` 切换摄像头，或用 `--image <路径>` 测试单张照片。
+识别到手印后，预览会在手部周围显示对应的[透明法阵](assets/seal-rings)，用顶部楷体字标记手印，并在旁边显示置信度。默认阈值为 0.65。按 **Q** 或 **Esc** 关闭。可以用 `--camera 1` 切换摄像头，或用 `--image <路径>` 测试单张照片。
+
+Windows 摄像头预览会从 `assets/musics/naruto_the-raising-fighting-spirit.mp3` 开始播放背景音乐。每轮其余 MP3 随机播放一次，播完再从开场曲开始。退出预览时音乐会停止。加上 `--mute` 可静音启动。
 
 加上 `--compare-reference` 会把同一帧并排交给新模型和相邻目录里的 `naruto-coding` 模型。左侧是当前选择的新模型，右侧是参考项目，两边使用相同的显示阈值。
 

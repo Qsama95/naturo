@@ -12,8 +12,12 @@ import numpy as np
 import onnxruntime as ort
 from PIL import Image, ImageDraw, ImageFont
 
+from naruto_gestures.background_music import background_music
+from naruto_gestures.seal_overlay import SEAL_LABELS, draw_seal_rings
+
 PROJECT_ROOT = Path(__file__).resolve().parent
-MODEL = PROJECT_ROOT / "models" / "yolox-seals-reference-tuned-v1" / "seals.onnx"
+MODEL = PROJECT_ROOT / "models" / "yolox-seals-webcam-v2" / "seals.onnx"
+MUSIC = PROJECT_ROOT / "assets" / "musics"
 REFERENCE_ROOT = PROJECT_ROOT.parent / "naruto-coding"
 FONT = Path(os.environ.get("WINDIR", "C:/Windows")) / "Fonts" / "msyh.ttc"
 WINDOW = "Naruto YOLOX | Q or Esc to close"
@@ -42,6 +46,7 @@ def decode_detections(predictions, scale, frame_shape, threshold):
 class SealPreview:
     def __init__(self, path, font_path):
         metadata = json.loads(path.with_suffix(".json").read_text(encoding="utf-8"))
+        self.labels = metadata["labels"]
         self.characters = metadata["characters"]
         self.height, self.width = metadata["input_shape"][-2:]
         options = ort.SessionOptions()
@@ -50,6 +55,7 @@ class SealPreview:
                                            providers=["CPUExecutionProvider"])
         self.input_name = self.session.get_inputs()[0].name
         self.font = ImageFont.truetype(str(font_path), 24)
+        self.score_font = self.font.font_variant(size=14)
 
     def predict(self, frame, threshold):
         height, width = frame.shape[:2]
@@ -62,7 +68,12 @@ class SealPreview:
         return decode_detections(output[0], scale, frame.shape, threshold)
 
     def annotate(self, frame, threshold):
-        return draw_detections(frame, self.predict(frame, threshold), self.characters, self.font)
+        return self.draw(frame, self.predict(frame, threshold))
+
+    def draw(self, frame, detections):
+        if SEAL_LABELS.issuperset(self.labels):
+            return draw_seal_rings(frame, detections, self.labels, self.score_font)
+        return draw_detections(frame, detections, self.characters, self.font)
 
 
 class ReferencePreview:
@@ -124,10 +135,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--camera", type=int, default=0)
     parser.add_argument("--image", type=Path)
-    parser.add_argument("--threshold", type=float, default=0.70)
+    parser.add_argument("--threshold", type=float, default=0.65)
     parser.add_argument("--model", type=Path, default=MODEL)
     parser.add_argument("--font", type=Path, default=FONT)
     parser.add_argument("--compare-reference", action="store_true")
+    parser.add_argument("--mute", action="store_true", help="disable background music for the live preview")
     args = parser.parse_args()
     if not 0 <= args.threshold <= 1:
         parser.error("--threshold must be between 0 and 1.")
@@ -153,15 +165,16 @@ def main():
         camera = cv2.VideoCapture(args.camera)
         if not camera.isOpened():
             parser.exit(1, f"Could not open camera {args.camera}. Try --camera 1.\n")
-        while True:
-            ok, frame = camera.read()
-            if not ok:
-                parser.exit(1, f"Could not read a frame from camera {args.camera}.\n")
-            cv2.imshow(WINDOW, render_preview(frame, args.threshold, preview, reference))
-            if cv2.waitKey(1) & 0xFF in (ord("q"), 27):
-                break
-            if cv2.getWindowProperty(WINDOW, cv2.WND_PROP_VISIBLE) < 1:
-                break
+        with background_music(MUSIC, enabled=not args.mute):
+            while True:
+                ok, frame = camera.read()
+                if not ok:
+                    parser.exit(1, f"Could not read a frame from camera {args.camera}.\n")
+                cv2.imshow(WINDOW, render_preview(frame, args.threshold, preview, reference))
+                if cv2.waitKey(1) & 0xFF in (ord("q"), 27):
+                    break
+                if cv2.getWindowProperty(WINDOW, cv2.WND_PROP_VISIBLE) < 1:
+                    break
     finally:
         if camera is not None:
             camera.release()

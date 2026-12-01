@@ -1,0 +1,2048 @@
+{
+  "yolox-seals-webcam-v1": {
+    "same_session_holdout": {
+      "all": {
+        "frames": 97,
+        "mean_correct_label_score": 0.7847442252119792,
+        "thresholds": {
+          "0.65": {
+            "correct": 86,
+            "miss": 11,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 76,
+            "miss": 21,
+            "wrong": 0
+          }
+        }
+      },
+      "rat": {
+        "frames": 13,
+        "mean_correct_label_score": 0.6591751758868878,
+        "thresholds": {
+          "0.65": {
+            "correct": 10,
+            "miss": 3,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 5,
+            "miss": 8,
+            "wrong": 0
+          }
+        }
+      },
+      "ox": {
+        "frames": 8,
+        "mean_correct_label_score": 0.7011348307132721,
+        "thresholds": {
+          "0.65": {
+            "correct": 6,
+            "miss": 2,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 5,
+            "miss": 3,
+            "wrong": 0
+          }
+        }
+      },
+      "tiger": {
+        "frames": 8,
+        "mean_correct_label_score": 0.7274315655231476,
+        "thresholds": {
+          "0.65": {
+            "correct": 6,
+            "miss": 2,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 6,
+            "miss": 2,
+            "wrong": 0
+          }
+        }
+      },
+      "rabbit": {
+        "frames": 5,
+        "mean_correct_label_score": 0.8823813438415528,
+        "thresholds": {
+          "0.65": {
+            "correct": 5,
+            "miss": 0,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 5,
+            "miss": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "dragon": {
+        "frames": 13,
+        "mean_correct_label_score": 0.8741942093922541,
+        "thresholds": {
+          "0.65": {
+            "correct": 13,
+            "miss": 0,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 13,
+            "miss": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "snake": {
+        "frames": 8,
+        "mean_correct_label_score": 0.7940469533205032,
+        "thresholds": {
+          "0.65": {
+            "correct": 8,
+            "miss": 0,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 7,
+            "miss": 1,
+            "wrong": 0
+          }
+        }
+      },
+      "horse": {
+        "frames": 5,
+        "mean_correct_label_score": 0.7398754000663758,
+        "thresholds": {
+          "0.65": {
+            "correct": 4,
+            "miss": 1,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 4,
+            "miss": 1,
+            "wrong": 0
+          }
+        }
+      },
+      "goat": {
+        "frames": 13,
+        "mean_correct_label_score": 0.7354040971169105,
+        "thresholds": {
+          "0.65": {
+            "correct": 10,
+            "miss": 3,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 8,
+            "miss": 5,
+            "wrong": 0
+          }
+        }
+      },
+      "monkey": {
+        "frames": 8,
+        "mean_correct_label_score": 0.8848106265068054,
+        "thresholds": {
+          "0.65": {
+            "correct": 8,
+            "miss": 0,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 8,
+            "miss": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "rooster": {
+        "frames": 8,
+        "mean_correct_label_score": 0.813304141163826,
+        "thresholds": {
+          "0.65": {
+            "correct": 8,
+            "miss": 0,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 7,
+            "miss": 1,
+            "wrong": 0
+          }
+        }
+      },
+      "dog": {
+        "frames": 5,
+        "mean_correct_label_score": 0.9098069548606873,
+        "thresholds": {
+          "0.65": {
+            "correct": 5,
+            "miss": 0,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 5,
+            "miss": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "pig": {
+        "frames": 3,
+        "mean_correct_label_score": 0.8666637142499288,
+        "thresholds": {
+          "0.65": {
+            "correct": 3,
+            "miss": 0,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 3,
+            "miss": 0,
+            "wrong": 0
+          }
+        }
+      }
+    },
+    "earlier_session_holdout": {
+      "all": {
+        "frames": 120,
+        "mean_correct_label_score": 0.7918409241984288,
+        "thresholds": {
+          "0.65": {
+            "correct": 107,
+            "miss": 13,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 105,
+            "miss": 15,
+            "wrong": 0
+          }
+        }
+      },
+      "snake": {
+        "frames": 60,
+        "mean_correct_label_score": 0.7543129630386829,
+        "thresholds": {
+          "0.65": {
+            "correct": 49,
+            "miss": 11,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 47,
+            "miss": 13,
+            "wrong": 0
+          }
+        }
+      },
+      "pig": {
+        "frames": 60,
+        "mean_correct_label_score": 0.8293688853581747,
+        "thresholds": {
+          "0.65": {
+            "correct": 58,
+            "miss": 2,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 58,
+            "miss": 2,
+            "wrong": 0
+          }
+        }
+      }
+    },
+    "latest_session_holdout": {
+      "all": {
+        "frames": 66,
+        "mean_correct_label_score": 0.7739947212464882,
+        "thresholds": {
+          "0.65": {
+            "correct": 59,
+            "miss": 7,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 56,
+            "miss": 10,
+            "wrong": 0
+          }
+        }
+      },
+      "rat": {
+        "frames": 18,
+        "mean_correct_label_score": 0.7138845953676436,
+        "thresholds": {
+          "0.65": {
+            "correct": 15,
+            "miss": 3,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 15,
+            "miss": 3,
+            "wrong": 0
+          }
+        }
+      },
+      "ox": {
+        "frames": 6,
+        "mean_correct_label_score": 0.6920066376527151,
+        "thresholds": {
+          "0.65": {
+            "correct": 5,
+            "miss": 1,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 4,
+            "miss": 2,
+            "wrong": 0
+          }
+        }
+      },
+      "tiger": {
+        "frames": 6,
+        "mean_correct_label_score": 0.7911462287108103,
+        "thresholds": {
+          "0.65": {
+            "correct": 6,
+            "miss": 0,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 6,
+            "miss": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "rabbit": {
+        "frames": 3,
+        "mean_correct_label_score": 0.9040985504786173,
+        "thresholds": {
+          "0.65": {
+            "correct": 3,
+            "miss": 0,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 3,
+            "miss": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "dragon": {
+        "frames": 3,
+        "mean_correct_label_score": 0.8822783430417379,
+        "thresholds": {
+          "0.65": {
+            "correct": 3,
+            "miss": 0,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 3,
+            "miss": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "snake": {
+        "frames": 3,
+        "mean_correct_label_score": 0.8517406384150187,
+        "thresholds": {
+          "0.65": {
+            "correct": 3,
+            "miss": 0,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 3,
+            "miss": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "horse": {
+        "frames": 6,
+        "mean_correct_label_score": 0.8625423113505045,
+        "thresholds": {
+          "0.65": {
+            "correct": 6,
+            "miss": 0,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 6,
+            "miss": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "goat": {
+        "frames": 6,
+        "mean_correct_label_score": 0.5504089196523031,
+        "thresholds": {
+          "0.65": {
+            "correct": 3,
+            "miss": 3,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 1,
+            "miss": 5,
+            "wrong": 0
+          }
+        }
+      },
+      "monkey": {
+        "frames": 3,
+        "mean_correct_label_score": 0.8638747334480286,
+        "thresholds": {
+          "0.65": {
+            "correct": 3,
+            "miss": 0,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 3,
+            "miss": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "rooster": {
+        "frames": 6,
+        "mean_correct_label_score": 0.8408646186192831,
+        "thresholds": {
+          "0.65": {
+            "correct": 6,
+            "miss": 0,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 6,
+            "miss": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "dog": {
+        "frames": 3,
+        "mean_correct_label_score": 0.8962413469950358,
+        "thresholds": {
+          "0.65": {
+            "correct": 3,
+            "miss": 0,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 3,
+            "miss": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "pig": {
+        "frames": 3,
+        "mean_correct_label_score": 0.8724052508672079,
+        "thresholds": {
+          "0.65": {
+            "correct": 3,
+            "miss": 0,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 3,
+            "miss": 0,
+            "wrong": 0
+          }
+        }
+      }
+    },
+    "existing_video_benchmark": {
+      "all": {
+        "frames": 129,
+        "mean_correct_label_score": 0.6902154014380866,
+        "thresholds": {
+          "0.65": {
+            "correct": 104,
+            "miss": 25,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 100,
+            "miss": 29,
+            "wrong": 0
+          }
+        }
+      },
+      "rat": {
+        "frames": 13,
+        "mean_correct_label_score": 0.7747840697948749,
+        "thresholds": {
+          "0.65": {
+            "correct": 13,
+            "miss": 0,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 12,
+            "miss": 1,
+            "wrong": 0
+          }
+        }
+      },
+      "ox": {
+        "frames": 13,
+        "mean_correct_label_score": 0.5523389466106892,
+        "thresholds": {
+          "0.65": {
+            "correct": 8,
+            "miss": 5,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 8,
+            "miss": 5,
+            "wrong": 0
+          }
+        }
+      },
+      "tiger": {
+        "frames": 13,
+        "mean_correct_label_score": 0.7925803202849168,
+        "thresholds": {
+          "0.65": {
+            "correct": 13,
+            "miss": 0,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 13,
+            "miss": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "rabbit": {
+        "frames": 13,
+        "mean_correct_label_score": 0.8341765999794006,
+        "thresholds": {
+          "0.65": {
+            "correct": 12,
+            "miss": 1,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 12,
+            "miss": 1,
+            "wrong": 0
+          }
+        }
+      },
+      "dragon": {
+        "frames": 10,
+        "mean_correct_label_score": 0.8594408094882965,
+        "thresholds": {
+          "0.65": {
+            "correct": 10,
+            "miss": 0,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 10,
+            "miss": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "snake": {
+        "frames": 10,
+        "mean_correct_label_score": 0.23452537655830383,
+        "thresholds": {
+          "0.65": {
+            "correct": 3,
+            "miss": 7,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 2,
+            "miss": 8,
+            "wrong": 0
+          }
+        }
+      },
+      "horse": {
+        "frames": 10,
+        "mean_correct_label_score": 0.8389027714729309,
+        "thresholds": {
+          "0.65": {
+            "correct": 10,
+            "miss": 0,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 10,
+            "miss": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "goat": {
+        "frames": 13,
+        "mean_correct_label_score": 0.6500395903220544,
+        "thresholds": {
+          "0.65": {
+            "correct": 9,
+            "miss": 4,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 9,
+            "miss": 4,
+            "wrong": 0
+          }
+        }
+      },
+      "monkey": {
+        "frames": 7,
+        "mean_correct_label_score": 0.8678234730448041,
+        "thresholds": {
+          "0.65": {
+            "correct": 7,
+            "miss": 0,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 7,
+            "miss": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "rooster": {
+        "frames": 13,
+        "mean_correct_label_score": 0.8616558496768658,
+        "thresholds": {
+          "0.65": {
+            "correct": 13,
+            "miss": 0,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 13,
+            "miss": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "dog": {
+        "frames": 1,
+        "mean_correct_label_score": 0.0,
+        "thresholds": {
+          "0.65": {
+            "correct": 0,
+            "miss": 1,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 0,
+            "miss": 1,
+            "wrong": 0
+          }
+        }
+      },
+      "pig": {
+        "frames": 13,
+        "mean_correct_label_score": 0.42937330786998457,
+        "thresholds": {
+          "0.65": {
+            "correct": 6,
+            "miss": 7,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 4,
+            "miss": 9,
+            "wrong": 0
+          }
+        }
+      }
+    }
+  },
+  "naruto-coding": {
+    "same_session_holdout": {
+      "all": {
+        "frames": 97,
+        "mean_correct_label_score": 0.8445587520746841,
+        "thresholds": {
+          "0.65": {
+            "correct": 89,
+            "miss": 8,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 89,
+            "miss": 8,
+            "wrong": 0
+          }
+        }
+      },
+      "rat": {
+        "frames": 13,
+        "mean_correct_label_score": 0.7503116383002355,
+        "thresholds": {
+          "0.65": {
+            "correct": 11,
+            "miss": 2,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 11,
+            "miss": 2,
+            "wrong": 0
+          }
+        }
+      },
+      "ox": {
+        "frames": 8,
+        "mean_correct_label_score": 0.8255774602293968,
+        "thresholds": {
+          "0.65": {
+            "correct": 8,
+            "miss": 0,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 8,
+            "miss": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "tiger": {
+        "frames": 8,
+        "mean_correct_label_score": 0.7828169763088226,
+        "thresholds": {
+          "0.65": {
+            "correct": 6,
+            "miss": 2,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 6,
+            "miss": 2,
+            "wrong": 0
+          }
+        }
+      },
+      "rabbit": {
+        "frames": 5,
+        "mean_correct_label_score": 0.907450544834137,
+        "thresholds": {
+          "0.65": {
+            "correct": 5,
+            "miss": 0,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 5,
+            "miss": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "dragon": {
+        "frames": 13,
+        "mean_correct_label_score": 0.9210118422141442,
+        "thresholds": {
+          "0.65": {
+            "correct": 13,
+            "miss": 0,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 13,
+            "miss": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "snake": {
+        "frames": 8,
+        "mean_correct_label_score": 0.8680317923426628,
+        "thresholds": {
+          "0.65": {
+            "correct": 8,
+            "miss": 0,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 8,
+            "miss": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "horse": {
+        "frames": 5,
+        "mean_correct_label_score": 0.8188054382801055,
+        "thresholds": {
+          "0.65": {
+            "correct": 4,
+            "miss": 1,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 4,
+            "miss": 1,
+            "wrong": 0
+          }
+        }
+      },
+      "goat": {
+        "frames": 13,
+        "mean_correct_label_score": 0.799055489209982,
+        "thresholds": {
+          "0.65": {
+            "correct": 10,
+            "miss": 3,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 10,
+            "miss": 3,
+            "wrong": 0
+          }
+        }
+      },
+      "monkey": {
+        "frames": 8,
+        "mean_correct_label_score": 0.9025015011429787,
+        "thresholds": {
+          "0.65": {
+            "correct": 8,
+            "miss": 0,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 8,
+            "miss": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "rooster": {
+        "frames": 8,
+        "mean_correct_label_score": 0.8506602272391319,
+        "thresholds": {
+          "0.65": {
+            "correct": 8,
+            "miss": 0,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 8,
+            "miss": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "dog": {
+        "frames": 5,
+        "mean_correct_label_score": 0.9186724305152894,
+        "thresholds": {
+          "0.65": {
+            "correct": 5,
+            "miss": 0,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 5,
+            "miss": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "pig": {
+        "frames": 3,
+        "mean_correct_label_score": 0.9153088728586832,
+        "thresholds": {
+          "0.65": {
+            "correct": 3,
+            "miss": 0,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 3,
+            "miss": 0,
+            "wrong": 0
+          }
+        }
+      }
+    },
+    "earlier_session_holdout": {
+      "all": {
+        "frames": 120,
+        "mean_correct_label_score": 0.8470106677462658,
+        "thresholds": {
+          "0.65": {
+            "correct": 108,
+            "miss": 12,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 107,
+            "miss": 13,
+            "wrong": 0
+          }
+        }
+      },
+      "snake": {
+        "frames": 60,
+        "mean_correct_label_score": 0.8106306406358877,
+        "thresholds": {
+          "0.65": {
+            "correct": 50,
+            "miss": 10,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 49,
+            "miss": 11,
+            "wrong": 0
+          }
+        }
+      },
+      "pig": {
+        "frames": 60,
+        "mean_correct_label_score": 0.8833906948566437,
+        "thresholds": {
+          "0.65": {
+            "correct": 58,
+            "miss": 2,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 58,
+            "miss": 2,
+            "wrong": 0
+          }
+        }
+      }
+    },
+    "latest_session_holdout": {
+      "all": {
+        "frames": 66,
+        "mean_correct_label_score": 0.8433995567487947,
+        "thresholds": {
+          "0.65": {
+            "correct": 59,
+            "miss": 7,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 59,
+            "miss": 7,
+            "wrong": 0
+          }
+        }
+      },
+      "rat": {
+        "frames": 18,
+        "mean_correct_label_score": 0.8163169821103414,
+        "thresholds": {
+          "0.65": {
+            "correct": 15,
+            "miss": 3,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 15,
+            "miss": 3,
+            "wrong": 0
+          }
+        }
+      },
+      "ox": {
+        "frames": 6,
+        "mean_correct_label_score": 0.7768492499987284,
+        "thresholds": {
+          "0.65": {
+            "correct": 5,
+            "miss": 1,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 5,
+            "miss": 1,
+            "wrong": 0
+          }
+        }
+      },
+      "tiger": {
+        "frames": 6,
+        "mean_correct_label_score": 0.8982743620872498,
+        "thresholds": {
+          "0.65": {
+            "correct": 6,
+            "miss": 0,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 6,
+            "miss": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "rabbit": {
+        "frames": 3,
+        "mean_correct_label_score": 0.9231542746225992,
+        "thresholds": {
+          "0.65": {
+            "correct": 3,
+            "miss": 0,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 3,
+            "miss": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "dragon": {
+        "frames": 3,
+        "mean_correct_label_score": 0.923516571521759,
+        "thresholds": {
+          "0.65": {
+            "correct": 3,
+            "miss": 0,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 3,
+            "miss": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "snake": {
+        "frames": 3,
+        "mean_correct_label_score": 0.9157194495201111,
+        "thresholds": {
+          "0.65": {
+            "correct": 3,
+            "miss": 0,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 3,
+            "miss": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "horse": {
+        "frames": 6,
+        "mean_correct_label_score": 0.9336250523726145,
+        "thresholds": {
+          "0.65": {
+            "correct": 6,
+            "miss": 0,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 6,
+            "miss": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "goat": {
+        "frames": 6,
+        "mean_correct_label_score": 0.6049048751592636,
+        "thresholds": {
+          "0.65": {
+            "correct": 3,
+            "miss": 3,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 3,
+            "miss": 3,
+            "wrong": 0
+          }
+        }
+      },
+      "monkey": {
+        "frames": 3,
+        "mean_correct_label_score": 0.888715406258901,
+        "thresholds": {
+          "0.65": {
+            "correct": 3,
+            "miss": 0,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 3,
+            "miss": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "rooster": {
+        "frames": 6,
+        "mean_correct_label_score": 0.8772823810577393,
+        "thresholds": {
+          "0.65": {
+            "correct": 6,
+            "miss": 0,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 6,
+            "miss": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "dog": {
+        "frames": 3,
+        "mean_correct_label_score": 0.9016162157058716,
+        "thresholds": {
+          "0.65": {
+            "correct": 3,
+            "miss": 0,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 3,
+            "miss": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "pig": {
+        "frames": 3,
+        "mean_correct_label_score": 0.9222945968310038,
+        "thresholds": {
+          "0.65": {
+            "correct": 3,
+            "miss": 0,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 3,
+            "miss": 0,
+            "wrong": 0
+          }
+        }
+      }
+    },
+    "existing_video_benchmark": {
+      "all": {
+        "frames": 129,
+        "mean_correct_label_score": 0.7487394535379817,
+        "thresholds": {
+          "0.65": {
+            "correct": 104,
+            "miss": 25,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 104,
+            "miss": 25,
+            "wrong": 0
+          }
+        }
+      },
+      "rat": {
+        "frames": 13,
+        "mean_correct_label_score": 0.8812775474328262,
+        "thresholds": {
+          "0.65": {
+            "correct": 13,
+            "miss": 0,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 13,
+            "miss": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "ox": {
+        "frames": 13,
+        "mean_correct_label_score": 0.6222310576301354,
+        "thresholds": {
+          "0.65": {
+            "correct": 8,
+            "miss": 5,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 8,
+            "miss": 5,
+            "wrong": 0
+          }
+        }
+      },
+      "tiger": {
+        "frames": 13,
+        "mean_correct_label_score": 0.914897804076855,
+        "thresholds": {
+          "0.65": {
+            "correct": 13,
+            "miss": 0,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 13,
+            "miss": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "rabbit": {
+        "frames": 13,
+        "mean_correct_label_score": 0.8522754036463224,
+        "thresholds": {
+          "0.65": {
+            "correct": 12,
+            "miss": 1,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 12,
+            "miss": 1,
+            "wrong": 0
+          }
+        }
+      },
+      "dragon": {
+        "frames": 10,
+        "mean_correct_label_score": 0.9109936773777008,
+        "thresholds": {
+          "0.65": {
+            "correct": 10,
+            "miss": 0,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 10,
+            "miss": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "snake": {
+        "frames": 10,
+        "mean_correct_label_score": 0.25715256929397584,
+        "thresholds": {
+          "0.65": {
+            "correct": 3,
+            "miss": 7,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 3,
+            "miss": 7,
+            "wrong": 0
+          }
+        }
+      },
+      "horse": {
+        "frames": 10,
+        "mean_correct_label_score": 0.9101860821247101,
+        "thresholds": {
+          "0.65": {
+            "correct": 10,
+            "miss": 0,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 10,
+            "miss": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "goat": {
+        "frames": 13,
+        "mean_correct_label_score": 0.7261052315051739,
+        "thresholds": {
+          "0.65": {
+            "correct": 9,
+            "miss": 4,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 9,
+            "miss": 4,
+            "wrong": 0
+          }
+        }
+      },
+      "monkey": {
+        "frames": 7,
+        "mean_correct_label_score": 0.8819184473582676,
+        "thresholds": {
+          "0.65": {
+            "correct": 7,
+            "miss": 0,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 7,
+            "miss": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "rooster": {
+        "frames": 13,
+        "mean_correct_label_score": 0.9038416009682876,
+        "thresholds": {
+          "0.65": {
+            "correct": 13,
+            "miss": 0,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 13,
+            "miss": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "dog": {
+        "frames": 1,
+        "mean_correct_label_score": 0.0,
+        "thresholds": {
+          "0.65": {
+            "correct": 0,
+            "miss": 1,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 0,
+            "miss": 1,
+            "wrong": 0
+          }
+        }
+      },
+      "pig": {
+        "frames": 13,
+        "mean_correct_label_score": 0.4555742075810066,
+        "thresholds": {
+          "0.65": {
+            "correct": 6,
+            "miss": 7,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 6,
+            "miss": 7,
+            "wrong": 0
+          }
+        }
+      }
+    }
+  },
+  "yolox-seals-webcam-v2": {
+    "same_session_holdout": {
+      "all": {
+        "frames": 97,
+        "mean_correct_label_score": 0.7929868602875582,
+        "thresholds": {
+          "0.65": {
+            "correct": 86,
+            "miss": 11,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 81,
+            "miss": 16,
+            "wrong": 0
+          }
+        }
+      },
+      "rat": {
+        "frames": 13,
+        "mean_correct_label_score": 0.7058827303923093,
+        "thresholds": {
+          "0.65": {
+            "correct": 11,
+            "miss": 2,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 10,
+            "miss": 3,
+            "wrong": 0
+          }
+        }
+      },
+      "ox": {
+        "frames": 8,
+        "mean_correct_label_score": 0.6975895911455154,
+        "thresholds": {
+          "0.65": {
+            "correct": 5,
+            "miss": 3,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 4,
+            "miss": 4,
+            "wrong": 0
+          }
+        }
+      },
+      "tiger": {
+        "frames": 8,
+        "mean_correct_label_score": 0.7513010799884796,
+        "thresholds": {
+          "0.65": {
+            "correct": 6,
+            "miss": 2,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 6,
+            "miss": 2,
+            "wrong": 0
+          }
+        }
+      },
+      "rabbit": {
+        "frames": 5,
+        "mean_correct_label_score": 0.8933571457862854,
+        "thresholds": {
+          "0.65": {
+            "correct": 5,
+            "miss": 0,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 5,
+            "miss": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "dragon": {
+        "frames": 13,
+        "mean_correct_label_score": 0.8699938884148231,
+        "thresholds": {
+          "0.65": {
+            "correct": 13,
+            "miss": 0,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 13,
+            "miss": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "snake": {
+        "frames": 8,
+        "mean_correct_label_score": 0.787145808339119,
+        "thresholds": {
+          "0.65": {
+            "correct": 8,
+            "miss": 0,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 8,
+            "miss": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "horse": {
+        "frames": 5,
+        "mean_correct_label_score": 0.7530662059783936,
+        "thresholds": {
+          "0.65": {
+            "correct": 4,
+            "miss": 1,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 4,
+            "miss": 1,
+            "wrong": 0
+          }
+        }
+      },
+      "goat": {
+        "frames": 13,
+        "mean_correct_label_score": 0.7492603430381188,
+        "thresholds": {
+          "0.65": {
+            "correct": 10,
+            "miss": 3,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 8,
+            "miss": 5,
+            "wrong": 0
+          }
+        }
+      },
+      "monkey": {
+        "frames": 8,
+        "mean_correct_label_score": 0.8716102987527847,
+        "thresholds": {
+          "0.65": {
+            "correct": 8,
+            "miss": 0,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 8,
+            "miss": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "rooster": {
+        "frames": 8,
+        "mean_correct_label_score": 0.8091960027813911,
+        "thresholds": {
+          "0.65": {
+            "correct": 8,
+            "miss": 0,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 7,
+            "miss": 1,
+            "wrong": 0
+          }
+        }
+      },
+      "dog": {
+        "frames": 5,
+        "mean_correct_label_score": 0.9033820033073425,
+        "thresholds": {
+          "0.65": {
+            "correct": 5,
+            "miss": 0,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 5,
+            "miss": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "pig": {
+        "frames": 3,
+        "mean_correct_label_score": 0.8697253068288168,
+        "thresholds": {
+          "0.65": {
+            "correct": 3,
+            "miss": 0,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 3,
+            "miss": 0,
+            "wrong": 0
+          }
+        }
+      }
+    },
+    "earlier_session_holdout": {
+      "all": {
+        "frames": 120,
+        "mean_correct_label_score": 0.7884031145522992,
+        "thresholds": {
+          "0.65": {
+            "correct": 107,
+            "miss": 13,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 105,
+            "miss": 15,
+            "wrong": 0
+          }
+        }
+      },
+      "snake": {
+        "frames": 60,
+        "mean_correct_label_score": 0.7442741421361764,
+        "thresholds": {
+          "0.65": {
+            "correct": 49,
+            "miss": 11,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 47,
+            "miss": 13,
+            "wrong": 0
+          }
+        }
+      },
+      "pig": {
+        "frames": 60,
+        "mean_correct_label_score": 0.832532086968422,
+        "thresholds": {
+          "0.65": {
+            "correct": 58,
+            "miss": 2,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 58,
+            "miss": 2,
+            "wrong": 0
+          }
+        }
+      }
+    },
+    "latest_session_holdout": {
+      "all": {
+        "frames": 66,
+        "mean_correct_label_score": 0.7920768513824,
+        "thresholds": {
+          "0.65": {
+            "correct": 59,
+            "miss": 7,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 57,
+            "miss": 9,
+            "wrong": 0
+          }
+        }
+      },
+      "rat": {
+        "frames": 18,
+        "mean_correct_label_score": 0.7594580302635828,
+        "thresholds": {
+          "0.65": {
+            "correct": 15,
+            "miss": 3,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 15,
+            "miss": 3,
+            "wrong": 0
+          }
+        }
+      },
+      "ox": {
+        "frames": 6,
+        "mean_correct_label_score": 0.6920200536648432,
+        "thresholds": {
+          "0.65": {
+            "correct": 5,
+            "miss": 1,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 4,
+            "miss": 2,
+            "wrong": 0
+          }
+        }
+      },
+      "tiger": {
+        "frames": 6,
+        "mean_correct_label_score": 0.8372034231821696,
+        "thresholds": {
+          "0.65": {
+            "correct": 6,
+            "miss": 0,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 6,
+            "miss": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "rabbit": {
+        "frames": 3,
+        "mean_correct_label_score": 0.9151842991511027,
+        "thresholds": {
+          "0.65": {
+            "correct": 3,
+            "miss": 0,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 3,
+            "miss": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "dragon": {
+        "frames": 3,
+        "mean_correct_label_score": 0.879662036895752,
+        "thresholds": {
+          "0.65": {
+            "correct": 3,
+            "miss": 0,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 3,
+            "miss": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "snake": {
+        "frames": 3,
+        "mean_correct_label_score": 0.8406578302383423,
+        "thresholds": {
+          "0.65": {
+            "correct": 3,
+            "miss": 0,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 3,
+            "miss": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "horse": {
+        "frames": 6,
+        "mean_correct_label_score": 0.8750898639361063,
+        "thresholds": {
+          "0.65": {
+            "correct": 6,
+            "miss": 0,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 6,
+            "miss": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "goat": {
+        "frames": 6,
+        "mean_correct_label_score": 0.5667548576990763,
+        "thresholds": {
+          "0.65": {
+            "correct": 3,
+            "miss": 3,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 2,
+            "miss": 4,
+            "wrong": 0
+          }
+        }
+      },
+      "monkey": {
+        "frames": 3,
+        "mean_correct_label_score": 0.8484696745872498,
+        "thresholds": {
+          "0.65": {
+            "correct": 3,
+            "miss": 0,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 3,
+            "miss": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "rooster": {
+        "frames": 6,
+        "mean_correct_label_score": 0.8370002706845602,
+        "thresholds": {
+          "0.65": {
+            "correct": 6,
+            "miss": 0,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 6,
+            "miss": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "dog": {
+        "frames": 3,
+        "mean_correct_label_score": 0.891867995262146,
+        "thresholds": {
+          "0.65": {
+            "correct": 3,
+            "miss": 0,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 3,
+            "miss": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "pig": {
+        "frames": 3,
+        "mean_correct_label_score": 0.8769637743631998,
+        "thresholds": {
+          "0.65": {
+            "correct": 3,
+            "miss": 0,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 3,
+            "miss": 0,
+            "wrong": 0
+          }
+        }
+      }
+    },
+    "existing_video_benchmark": {
+      "all": {
+        "frames": 129,
+        "mean_correct_label_score": 0.7024875461131104,
+        "thresholds": {
+          "0.65": {
+            "correct": 104,
+            "miss": 25,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 101,
+            "miss": 28,
+            "wrong": 0
+          }
+        }
+      },
+      "rat": {
+        "frames": 13,
+        "mean_correct_label_score": 0.8230194266025836,
+        "thresholds": {
+          "0.65": {
+            "correct": 13,
+            "miss": 0,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 13,
+            "miss": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "ox": {
+        "frames": 13,
+        "mean_correct_label_score": 0.5532664679563962,
+        "thresholds": {
+          "0.65": {
+            "correct": 8,
+            "miss": 5,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 8,
+            "miss": 5,
+            "wrong": 0
+          }
+        }
+      },
+      "tiger": {
+        "frames": 13,
+        "mean_correct_label_score": 0.849052525483645,
+        "thresholds": {
+          "0.65": {
+            "correct": 13,
+            "miss": 0,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 13,
+            "miss": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "rabbit": {
+        "frames": 13,
+        "mean_correct_label_score": 0.8434421420097351,
+        "thresholds": {
+          "0.65": {
+            "correct": 12,
+            "miss": 1,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 12,
+            "miss": 1,
+            "wrong": 0
+          }
+        }
+      },
+      "dragon": {
+        "frames": 10,
+        "mean_correct_label_score": 0.8544601261615753,
+        "thresholds": {
+          "0.65": {
+            "correct": 10,
+            "miss": 0,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 10,
+            "miss": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "snake": {
+        "frames": 10,
+        "mean_correct_label_score": 0.23332701921463012,
+        "thresholds": {
+          "0.65": {
+            "correct": 3,
+            "miss": 7,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 2,
+            "miss": 8,
+            "wrong": 0
+          }
+        }
+      },
+      "horse": {
+        "frames": 10,
+        "mean_correct_label_score": 0.8512673199176788,
+        "thresholds": {
+          "0.65": {
+            "correct": 10,
+            "miss": 0,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 10,
+            "miss": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "goat": {
+        "frames": 13,
+        "mean_correct_label_score": 0.6595416917250707,
+        "thresholds": {
+          "0.65": {
+            "correct": 9,
+            "miss": 4,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 9,
+            "miss": 4,
+            "wrong": 0
+          }
+        }
+      },
+      "monkey": {
+        "frames": 7,
+        "mean_correct_label_score": 0.8561655623572213,
+        "thresholds": {
+          "0.65": {
+            "correct": 7,
+            "miss": 0,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 7,
+            "miss": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "rooster": {
+        "frames": 13,
+        "mean_correct_label_score": 0.858176222214332,
+        "thresholds": {
+          "0.65": {
+            "correct": 13,
+            "miss": 0,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 13,
+            "miss": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "dog": {
+        "frames": 1,
+        "mean_correct_label_score": 0.0,
+        "thresholds": {
+          "0.65": {
+            "correct": 0,
+            "miss": 1,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 0,
+            "miss": 1,
+            "wrong": 0
+          }
+        }
+      },
+      "pig": {
+        "frames": 13,
+        "mean_correct_label_score": 0.4317468977891482,
+        "thresholds": {
+          "0.65": {
+            "correct": 6,
+            "miss": 7,
+            "wrong": 0
+          },
+          "0.70": {
+            "correct": 4,
+            "miss": 9,
+            "wrong": 0
+          }
+        }
+      }
+    }
+  }
+}
