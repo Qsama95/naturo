@@ -2,6 +2,10 @@
 
 用带框和生肖标签的双手图像微调 YOLOX-Nano，导出检测 ONNX 供 Unity Sentis 接入。项目也提供 MobileNetV3-Small 分类基线，输出十二生肖和 `none`，用于对照。
 
+## 浏览器试玩
+
+打开[十二印试玩](https://qsama95.github.io/naturo/)，点击 **开始试玩** 并允许摄像头。网页在本机运行 `webcam-v2`，识别成功时显示对应法阵。四首背景音乐从固定开场曲开始循环，右上角可以静音。
+
 ## 在 Windows 上试玩
 
 下载或克隆本仓库的试玩分支，在项目目录打开 PowerShell。使用 Python 3.12 和摄像头即可运行。

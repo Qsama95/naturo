@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101619">
+  <meta name="description" content="打开摄像头，用双手结印，唤出对应的十二生肖法阵。">
+  <title>十二印 · 摄像头试玩</title>
+  <link rel="icon" href="assets/seal-rings/rat.png">
+  <link rel="preload" as="image" href="assets/seal-rings/rat.png">
+  <link rel="stylesheet" href="web/style.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="top">
+      <a class="wordmark" href="./" aria-label="十二印首页">
+        <span class="mark" aria-hidden="true">印</span>
+        <span>十二印<small>摄像头试玩</small></span>
+      </a>
+      <button id="sound" class="quiet" type="button" aria-pressed="false">音乐：开</button>
+    </header>
+
+    <main class="layout">
+      <section class="game" aria-label="摄像头画面">
+        <div class="stage" id="stage">
+          <video id="camera" muted playsinline hidden></video>
+          <canvas id="overlay" aria-hidden="true" hidden></canvas>
+          <div class="welcome" id="welcome">
+            <img class="portal" src="assets/seal-rings/rat.png" alt="">
+            <h1>结印，唤出法阵</h1>
+            <p>在镜头前摆出手印。识别后，法阵会跟随你的双手。</p>
+            <button type="button" class="start" id="start">开始试玩</button>
+          </div>
+        </div>
+        <div class="readout">
+          <div class="status" id="status" role="status">摄像头未开启</div>
+          <button type="button" class="quiet stop" id="stop" hidden>结束试玩</button>
+        </div>
+      </section>
+
+      <aside class="catalog" aria-labelledby="catalog-title">
+        <h2 id="catalog-title">十二手印</h2>
+        <ul class="seals" id="seals"></ul>
+        <div class="detected" aria-live="off">
+          <span>当前手印</span>
+          <strong id="detection">—</strong>
+          <small id="confidence"></small>
+        </div>
+      </aside>
+    </main>
+    <footer>摄像头画面在浏览器内处理，不会上传。</footer>
+  </div>
+  <script type="module" src="web/app.mjs"></script>
+</body>
+</html>

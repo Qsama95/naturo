@@ -1,0 +1,66 @@
+:root {
+  color-scheme: dark;
+  font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  color: #eee8dc;
+  background: #101619;
+  --muted: #bbb9b0;
+  --line: #3a3b33;
+  --gold: #edbe80;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-width: 290px;
+  background: radial-gradient(ellipse at 42% 16%, #27302e, transparent 68%);
+}
+button { font: inherit; cursor: pointer; }
+button:focus-visible, a:focus-visible { outline: 2px solid #f6d29b; outline-offset: 4px; }
+[hidden] { display: none !important; }
+.shell { max-width: 1400px; margin: auto; padding: 0 clamp(16px, 4vw, 56px); }
+.top { display: flex; justify-content: space-between; align-items: center; padding: 27px 0 23px; gap: 16px; }
+.wordmark { display: flex; align-items: center; gap: 13px; color: inherit; text-decoration: none; font-size: 1.25rem; font-weight: 700; }
+.mark { display: grid; place-items: center; width: 43px; height: 43px; color: var(--gold); border: 1px solid #ac8055; border-radius: 50%; font-family: KaiTi, "Kaiti SC", serif; }
+.wordmark small { display: block; color: var(--muted); font-size: .8125rem; font-weight: 400; margin-top: 3px; }
+.quiet { border: 1px solid var(--line); padding: 9px 13px; color: #e6decb; background: #191f21; border-radius: 7px; font-size: .875rem; white-space: nowrap; }
+.quiet:hover { border-color: #bf9b6b; }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(250px, 310px); align-items: start; gap: clamp(14px, 2vw, 26px); }
+.game, .catalog { background: #171d20; border: 1px solid var(--line); border-radius: 15px; overflow: hidden; }
+.stage { position: relative; display: grid; place-items: center; min-height: 430px; aspect-ratio: 1.55; isolation: isolate; overflow: hidden; background: #0e1418; }
+.stage::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: radial-gradient(ellipse at 50% 47%, #364645, #182328 50%, #11181d 82%);
+}
+.stage video, .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.stage video { transform: scaleX(-1); }
+.stage canvas { pointer-events: none; }
+.welcome { display: grid; justify-items: center; text-align: center; padding: 24px; }
+.portal { width: clamp(140px, 26vw, 252px); aspect-ratio: 1; object-fit: contain; margin: -20px 0 -12px; filter: drop-shadow(0 0 20px #e4a95c32); }
+.welcome h1 { margin: 0; font-size: clamp(1.65rem, 3.8vw, 3rem); font-family: KaiTi, "Kaiti SC", "Noto Serif CJK SC", serif; text-wrap: balance; }
+.welcome p { color: #cbc9bd; line-height: 1.6; margin: 10px 0 24px; }
+.start { background: var(--gold); color: #211b15; font-weight: 750; padding: 12px 27px; border: 1px solid #ffe0aa; border-radius: 7px; }
+.start:hover { background: #ffcf95; }
+.start:disabled { opacity: .7; cursor: wait; }
+.readout { min-height: 61px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px; }
+.status { color: #d3cbbb; font-size: .9375rem; line-height: 1.45; }
+.catalog { padding: 19px; }
+.catalog h2 { margin: 0 0 15px; font-size: 1rem; }
+.seals { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+.seal { min-width: 0; display: grid; justify-items: center; padding: 2px 2px 7px; border-radius: 8px; border: 1px solid #333c3b; background: #1d2729; color: #d3cec3; font-size: .8125rem; }
+.seal img { display: block; width: 100%; max-width: 60px; aspect-ratio: 1; }
+.seal.active { border-color: #f0bf80; background: #3e3528; color: #fff0d3; }
+.detected { display: grid; min-height: 54px; grid-template-columns: 1fr auto auto; align-items: center; gap: 8px; border-top: 1px solid var(--line); margin-top: 16px; padding-top: 8px; }
+.detected span, .detected small { color: var(--muted); font-size: .875rem; }
+.detected strong { color: var(--gold); font-size: 1.25rem; }
+footer { color: var(--muted); padding: 18px 0 26px; font-size: .875rem; }
+@media (max-width: 800px) {
+  .layout { grid-template-columns: 1fr; }
+  .stage { min-height: 350px; }
+  .seals { grid-template-columns: repeat(6, 1fr); }
+}
+@media (max-width: 470px) {
+  .top { padding: 16px 0; }
+  .stage { min-height: 340px; }
+  .catalog { padding: 13px; }
+  .welcome p { font-size: .9375rem; }
+  .seal { font-size: .75rem; }
+}
