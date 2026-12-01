@@ -4,18 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101619">
-  <meta name="description" content="打开摄像头，用双手结印，唤出对应的十二生肖法阵。">
-  <title>十二印 · 摄像头试玩</title>
-  <link rel="icon" href="assets/seal-rings/rat.png">
+  <meta name="application-name" content="忍法 · 结印道场">
+  <meta name="description" content="进入忍法道场，用双手结印，唤出对应的十二生肖法阵。">
+  <meta property="og:title" content="忍法 · 结印道场">
+  <meta property="og:description" content="打开摄像头，练习十二手印，唤出对应的法阵。">
+  <title>忍法 · 结印道场</title>
+  <link rel="icon" type="image/png" href="web/ninpo-icon.png">
   <link rel="preload" as="image" href="assets/seal-rings/rat.png">
   <link rel="stylesheet" href="web/style.css">
 </head>
 <body>
   <div class="shell">
     <header class="top">
-      <a class="wordmark" href="./" aria-label="十二印首页">
-        <span class="mark" aria-hidden="true">印</span>
-        <span>十二印<small>摄像头试玩</small></span>
+      <a class="wordmark" href="./" aria-label="忍法 · 结印道场首页">
+        <span class="mark" aria-hidden="true">忍</span>
+        <span>忍法<small>结印道场</small></span>
       </a>
       <button id="sound" class="quiet" type="button" aria-pressed="false">音乐：开</button>
     </header>
@@ -29,12 +32,12 @@
             <img class="portal" src="assets/seal-rings/rat.png" alt="">
             <h1>结印，唤出法阵</h1>
             <p>在镜头前摆出手印。识别后，法阵会跟随你的双手。</p>
-            <button type="button" class="start" id="start">开始试玩</button>
+            <button type="button" class="start" id="start">进入道场</button>
           </div>
         </div>
         <div class="readout">
           <div class="status" id="status" role="status">摄像头未开启</div>
-          <button type="button" class="quiet stop" id="stop" hidden>结束试玩</button>
+          <button type="button" class="quiet stop" id="stop" hidden>离开道场</button>
         </div>
       </section>
 

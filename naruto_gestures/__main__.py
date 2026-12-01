@@ -6,7 +6,7 @@ from .labels import LABELS
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Train and export a Naruto hand-sign image classifier.")
+    parser = argparse.ArgumentParser(description="Train and export a Ninpo Dojo hand-seal classifier.")
     commands = parser.add_subparsers(dest="command", required=True)
     collect = commands.add_parser("collect", help="Save labeled RGB webcam images")
     collect.add_argument("label", choices=LABELS)

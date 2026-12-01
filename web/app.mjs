@@ -56,7 +56,7 @@ function getCatalog() {
   return catalogPromise;
 }
 getCatalog().then(({ cards }) => { catalog = cards; }).catch(() => {
-  byId("status").textContent = "暂时无法加载手印，点击开始可重试。";
+  byId("status").textContent = "暂时无法加载手印，点击「进入道场」可重试。";
 });
 
 function getSession() {
@@ -142,7 +142,7 @@ function stop(message = "摄像头已关闭") {
 }
 
 function cameraMessage(error) {
-  if (error.name === "NotAllowedError") return "请在浏览器地址栏允许摄像头，再点开始试玩。";
+  if (error.name === "NotAllowedError") return "请在浏览器地址栏允许摄像头，再点「进入道场」。";
   if (error.name === "NotFoundError") return "没有找到摄像头。连接后再试一次。";
   if (error.name === "NotReadableError") return "摄像头可能被其他应用占用。关闭占用后再试。";
   return "暂时无法开始。请刷新页面，或试用新版 Chrome 或 Edge。";
@@ -169,7 +169,7 @@ async function start() {
     }
     stream = camera;
     camera.getVideoTracks()[0]?.addEventListener("ended", () => {
-      if (token === generation) stop("摄像头连接中断。请重新开启试玩。");
+      if (token === generation) stop("摄像头连接中断。请重新进入道场。");
     });
     video.srcObject = camera;
     await video.play();

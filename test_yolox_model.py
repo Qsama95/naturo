@@ -1,4 +1,4 @@
-"""Preview the fine-tuned YOLOX-Nano checkpoint on a webcam or a photo."""
+"""Preview Ninpo Dojo hand-seal recognition on a webcam or a photo."""
 
 import argparse
 import csv
@@ -20,7 +20,7 @@ MODEL = PROJECT_ROOT / "models" / "yolox-seals-webcam-v2" / "seals.onnx"
 MUSIC = PROJECT_ROOT / "assets" / "musics"
 REFERENCE_ROOT = PROJECT_ROOT.parent / "naruto-coding"
 FONT = Path(os.environ.get("WINDIR", "C:/Windows")) / "Fonts" / "msyh.ttc"
-WINDOW = "Naruto YOLOX | Q or Esc to close"
+WINDOW = "Ninpo Dojo | Q or Esc to close"
 
 
 def decode_detections(predictions, scale, frame_shape, threshold):

@@ -17,7 +17,7 @@ from test_yolox_model import FONT, MODEL, PROJECT_ROOT, SealPreview
 
 CAPTURE_MODEL = MODEL
 CAPTURE_ROOT = PROJECT_ROOT / "data" / "sources" / "webcam-low-score"
-WINDOW = "Naruto | Guided sample collection"
+WINDOW = "Ninpo Dojo | Guided sample collection"
 PILOT_SAMPLES = 12
 ADAPTIVE_BUDGETS = ((0.85, 16), (0.75, 30), (0.65, 55), (0.0, 90))
 PRIORITY_MINIMUMS = {"rat": 75}

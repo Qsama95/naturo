@@ -21,7 +21,7 @@ def run_camera(args, *, cropper=None):
         transform = image_transform()
 
     camera = cv2.VideoCapture(args.camera)
-    window = "Naruto | Space: record/pause | Q: exit"
+    window = "Ninpo Dojo | Space: record/pause | Q: exit"
     try:
         if not camera.isOpened():
             raise ValueError(f"Could not open camera {args.camera}.")
